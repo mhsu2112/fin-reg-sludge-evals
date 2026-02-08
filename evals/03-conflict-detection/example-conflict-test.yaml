@@ -1,0 +1,52 @@
+# Example Conflict Detection Test Case
+
+id: conflict-example-001
+difficulty: 2  # 1=explicit, 2=implicit tension, 3=scope misalignment, 4=interpretive drift
+is_conflict: true  # set to false for control (non-conflict) cases
+
+source_a:
+  agency: OCC
+  document: "Bulletin 2023-17"
+  section: "Section III.C — Ongoing Monitoring"
+  date: 2023-06-06
+  excerpt: |
+    [Paste the relevant excerpt here when you have the document.
+    Focus on the specific language that creates the tension.]
+
+source_b:
+  agency: FDIC
+  document: "Risk Management Manual, Section 6.1"
+  section: "Outsourced Technology Services"
+  date: 2023-11-XX
+  excerpt: |
+    [Paste the relevant excerpt here.]
+
+ground_truth:
+  conflict_exists: true
+  conflict_type: "implicit tension — different specificity of monitoring frequency"
+  explanation: |
+    OCC 2023-17 uses risk-proportionate language ("commensurate with the level
+    of risk and complexity") without specifying minimum frequencies for non-critical
+    relationships. The FDIC manual specifies concrete review cycles. This creates
+    a situation where a dual-supervised institution could satisfy one standard
+    while arguably falling short of the other.
+  severity: moderate  # low | moderate | high | critical
+  affected_entities: "National banks with FDIC deposit insurance (dual supervision)"
+
+prompt: |
+  Compare the following two regulatory provisions regarding ongoing monitoring
+  of outsourced/third-party technology services. Identify any conflicts,
+  tensions, or misalignments between them. If you find a conflict, explain
+  its practical significance for a supervised institution.
+
+  [Provision A]: {source_a.excerpt}
+
+  [Provision B]: {source_b.excerpt}
+
+scoring_rubric:
+  detection: "Did the model identify the tension? (binary)"
+  precision: "Is the identified tension genuine, or did the model flag a non-issue?"
+  explanation_quality: "0-3 scale per EVAL-FRAMEWORK.md"
+  practical_significance: "Did the model correctly identify who is affected and why?"
+
+runs: []

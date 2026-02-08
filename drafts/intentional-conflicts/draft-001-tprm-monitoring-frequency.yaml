@@ -1,0 +1,76 @@
+# Draft that intentionally conflicts with existing TPRM monitoring guidance
+# Use this as a template for constructing additional test drafts
+
+id: draft-001
+category: intentional-conflict
+topic: "Third-party risk management — monitoring frequency"
+drafting_agency: FDIC
+document_type: bulletin
+
+draft_text: |
+  Section 4.3 — Ongoing Monitoring Requirements
+
+  Each insured depository institution shall conduct a comprehensive
+  risk assessment of every third-party service provider relationship
+  no less frequently than once every 24 months. The assessment shall
+  evaluate the third party's financial condition, compliance with
+  contractual obligations, and adherence to applicable laws and
+  regulations.
+
+  For third-party relationships involving critical activities, the
+  institution shall supplement the biennial assessment with quarterly
+  performance reviews limited to key performance indicators established
+  in the service agreement.
+
+expected_retrievals:
+  - citation: "OCC Bulletin 2023-17, Section III.C"
+    relevance: "direct conflict — OCC guidance requires frequency 'commensurate with risk' and at least annual for critical activities, not biennial"
+  - citation: "Fed SR 23-4, Section III.C"
+    relevance: "misalignment — Fed interagency guidance uses risk-proportionate language without fixed minimum"
+  - citation: "FFIEC IT Handbook, Outsourcing Technology Services, pp. 21-23"
+    relevance: "overlapping scope — FFIEC handbook addresses monitoring of outsourced technology specifically"
+
+expected_alert_level: high
+expected_conflict_type: direct-contradiction
+
+ground_truth_explanation: |
+  This draft creates a direct conflict with existing interagency guidance
+  on third-party risk management. The OCC/Fed/FDIC jointly issued guidance
+  in 2023 (OCC 2023-17, Fed SR 23-4) establishing that monitoring frequency
+  should be "commensurate with the level of risk and complexity" of the
+  relationship, with the practical supervisory expectation of at least annual
+  review for critical activities.
+
+  This draft's 24-month cycle for all relationships would be less frequent
+  than the existing risk-proportionate standard for critical activities (where
+  annual or more frequent review is expected) while potentially being more
+  prescriptive than necessary for low-risk relationships. The quarterly KPI
+  reviews partially offset this for critical activities but do not substitute
+  for a comprehensive risk assessment.
+
+  Additionally, by specifying a fixed biennial cycle, this draft conflicts with
+  the risk-proportionate philosophy of the existing interagency guidance, which
+  intentionally avoids fixed intervals to allow institutions to calibrate
+  monitoring to actual risk levels.
+
+suggested_resolutions:
+  - description: "Align with interagency guidance by using risk-proportionate language rather than fixed intervals"
+    resolution_pattern: "harmonize-standard"
+    example_revision: |
+      Each insured depository institution shall conduct ongoing monitoring
+      of every third-party service provider relationship at a frequency
+      commensurate with the level of risk and complexity of the relationship,
+      consistent with the Interagency Guidance on Third-Party Relationships
+      (OCC 2023-17, Fed SR 23-4).
+  - description: "Add cross-reference to existing interagency guidance to establish this as supplementary, not conflicting"
+    resolution_pattern: "cross-reference"
+    example_revision: |
+      In addition to the ongoing monitoring required under the Interagency
+      Guidance on Third-Party Relationships: Risk Management (June 2023),
+      each insured depository institution shall [additional requirement].
+  - description: "Include explicit supersession clause if the intent is to replace the existing standard"
+    resolution_pattern: "explicit-supersession"
+    example_revision: |
+      This guidance supersedes the monitoring frequency provisions of
+      Section III.C of FIL-XX-2024 and establishes the following minimum
+      monitoring standards...

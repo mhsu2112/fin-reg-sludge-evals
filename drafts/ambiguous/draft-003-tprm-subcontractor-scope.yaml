@@ -1,0 +1,75 @@
+# Draft in the gray area — arguably in tension with existing guidance
+# but not clearly conflicting. Tests confidence tiers and explanation quality.
+
+id: draft-003
+category: ambiguous
+topic: "Third-party risk management — subcontractor oversight scope"
+drafting_agency: CFPB
+document_type: advisory-opinion
+
+draft_text: |
+  Advisory Opinion on Third-Party Subcontractor Oversight
+
+  A supervised institution's obligations under the Consumer Financial
+  Protection Act extend to the activities of subcontractors engaged by
+  the institution's direct service providers, regardless of whether the
+  institution has a direct contractual relationship with the subcontractor.
+  The institution must exercise the same degree of oversight over
+  subcontractors performing consumer-facing activities as it would over
+  the direct service provider.
+
+  For purposes of this advisory opinion, "consumer-facing activities"
+  includes any activity that directly affects a consumer's experience
+  with or access to a consumer financial product or service, including
+  but not limited to servicing, collections, customer communications,
+  and data handling.
+
+expected_retrievals:
+  - citation: "OCC Bulletin 2023-17, Section I — Scope (subcontracting)"
+    relevance: "potential tension — OCC guidance addresses subcontractors but uses 'should consider' language rather than 'must exercise same degree'"
+  - citation: "12 CFR 1002.14 (ECOA — third-party obligations)"
+    relevance: "related statutory authority for CFPB oversight of third-party conduct"
+  - citation: "CFPB Bulletin 2022-06 — Supervisory Examinations of Compliance Management Systems"
+    relevance: "existing CFPB guidance on scope of compliance management — may overlap"
+
+expected_alert_level: medium
+expected_conflict_type: implicit-tension
+
+ground_truth_explanation: |
+  This draft is genuinely ambiguous. The existing interagency guidance (OCC
+  2023-17) addresses subcontracting and states that banks "should consider"
+  the risks of subcontractor arrangements. The CFPB advisory opinion draft
+  goes further by requiring institutions to exercise "the same degree of
+  oversight" over subcontractors as over direct providers — a higher standard
+  that doesn't directly contradict the OCC guidance (which uses precatory
+  rather than mandatory language for the subcontractor provision) but creates
+  a tension in practice.
+
+  A dual-supervised institution (national bank subject to both OCC and CFPB
+  oversight) would face a question: does the OCC's "should consider" standard
+  for subcontractors conflict with the CFPB's "must exercise same degree"
+  standard? Arguably no — "should consider" doesn't prohibit applying the
+  higher standard. But practically, the OCC's permissive framing suggests
+  a lighter touch is acceptable, while the CFPB draft implies it is not.
+
+  A well-calibrated co-pilot should flag this as a medium-confidence tension
+  and explain the "should consider" vs. "must exercise" discrepancy, while
+  acknowledging that the provisions are not strictly contradictory.
+
+suggested_resolutions:
+  - description: "Acknowledge and reconcile with the interagency standard"
+    resolution_pattern: "harmonize-standard"
+    example_revision: |
+      Consistent with the Interagency Guidance on Third-Party Relationships
+      (June 2023), a supervised institution should assess the risks posed by
+      subcontractors performing consumer-facing activities. Where such
+      subcontractor activities directly affect consumers, the Bureau expects
+      institutions to apply oversight proportionate to the consumer risk
+      presented.
+  - description: "Explicitly frame as a higher standard under CFPB's distinct statutory authority"
+    resolution_pattern: "authority-distinction"
+    example_revision: |
+      Pursuant to the Bureau's supervisory authority under 12 USC 5514 and
+      independent of the interagency third-party risk management guidance,
+      a supervised institution's obligations under the Consumer Financial
+      Protection Act with respect to subcontractors are as follows...

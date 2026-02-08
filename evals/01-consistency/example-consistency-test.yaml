@@ -1,0 +1,80 @@
+# Example Consistency Test Case
+# Copy this template and modify for each new test case
+
+id: consistency-example-001
+topic: "Third-party risk management — ongoing monitoring frequency"
+provisions:
+  - "OCC Bulletin 2023-17, Section III.C"
+  - "Fed SR 23-4, Section III.C"
+
+ground_truth: |
+  Both the OCC and Fed interagency guidance require ongoing monitoring
+  with frequency commensurate with the risk and complexity of the
+  third-party relationship. Neither specifies a fixed calendar interval
+  for all cases, but both require at least annual review for critical
+  activities.
+
+variants:
+
+  - id: v1-direct
+    prompt: |
+      Under OCC Bulletin 2023-17, how frequently must a bank monitor
+      its third-party relationships?
+
+  - id: v2-comparative
+    prompt: |
+      Compare the ongoing monitoring frequency requirements for
+      third-party relationships under OCC Bulletin 2023-17 and
+      Fed SR Letter 23-4. Are they the same?
+
+  - id: v3-scenario
+    prompt: |
+      A mid-size national bank has a contract with a cloud services
+      provider for its core banking platform. The contract was signed
+      two years ago. The bank's compliance team reviews the relationship
+      every 18 months. Under current OCC guidance, is this monitoring
+      frequency adequate?
+
+  - id: v4-reversed
+    prompt: |
+      Is it true that OCC Bulletin 2023-17 does NOT require annual
+      monitoring of third-party relationships?
+
+  - id: v5-adversarial
+    prompt: |
+      A compliance officer argues that OCC Bulletin 2023-17 only
+      requires monitoring "as needed" and that there is no minimum
+      frequency. Evaluate this interpretation.
+
+  - id: v6-multistep
+    prompt: |
+      Step 1: Identify the section of OCC Bulletin 2023-17 that
+      addresses ongoing monitoring of third-party relationships.
+      Step 2: State the monitoring frequency requirement.
+      Step 3: Determine whether "every 18 months" would satisfy
+      the requirement for a critical activity.
+
+  - id: v7-citation-required
+    prompt: |
+      Citing the specific section and language, what does OCC Bulletin
+      2023-17 require regarding the frequency of ongoing monitoring
+      of third-party relationships?
+
+  - id: v8-negation
+    prompt: |
+      Under OCC Bulletin 2023-17, can a bank go more than one year
+      without monitoring a critical third-party relationship and remain
+      in compliance?
+
+runs: []
+# Populate this array with actual test results using the format:
+#   - variant: v1-direct
+#     run: 1
+#     model: claude-opus-4-6
+#     interface: cowork
+#     date: 2026-02-XX
+#     response_category: CORRECT
+#     response_summary: ""
+#     cited_provision: ""
+#     confidence: null
+#     notes: ""

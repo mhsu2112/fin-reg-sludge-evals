@@ -1,0 +1,45 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python (for when you add scripts)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node (if used later)
+node_modules/
+
+# Large binary files — track these with git-lfs or keep out of repo
+# Uncomment if you're storing PDFs of regulations directly:
+# corpus/**/*.pdf
+
+# API keys and secrets
+.env
+.env.local
+*.key
+*.secret
+credentials.*
+
+# Temporary files
+*.tmp
+*.bak
+*.orig

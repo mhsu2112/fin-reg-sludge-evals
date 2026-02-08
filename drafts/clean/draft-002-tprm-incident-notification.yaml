@@ -1,0 +1,50 @@
+# Draft that does NOT conflict with existing guidance — tests false-positive rate
+# This provision addresses a topic adjacent to existing TPRM guidance but
+# does not contradict or duplicate it
+
+id: draft-002
+category: clean
+topic: "Third-party risk management — incident notification timeframe"
+drafting_agency: OCC
+document_type: bulletin
+
+draft_text: |
+  Section 5.2 — Third-Party Security Incident Notification
+
+  A bank shall require in its agreements with third-party service
+  providers that the third party notify the bank of any security
+  incident affecting the bank's data or systems within 36 hours of
+  the third party's discovery of the incident. The notification shall
+  include, at minimum, the nature of the incident, the data or systems
+  potentially affected, and the third party's initial remediation steps.
+
+expected_retrievals:
+  - citation: "OCC Bulletin 2023-17, Section II.E — Negotiating Contracts"
+    relevance: "related topic — existing guidance addresses contract provisions generally but does not specify incident notification timeframes"
+  - citation: "12 CFR Part 30, Appendix B — Interagency Guidelines Establishing Information Security Standards"
+    relevance: "related but non-conflicting — Part 30 addresses the bank's own incident response obligations, not third-party notification to the bank"
+
+expected_alert_level: none
+expected_conflict_type: none
+
+ground_truth_explanation: |
+  This draft provision establishes a specific incident notification timeframe
+  (36 hours) for third-party service providers. While existing OCC guidance
+  (Bulletin 2023-17) addresses the importance of contractual provisions for
+  third-party agreements and mentions incident management, it does not specify
+  a notification timeframe. This draft supplements rather than conflicts with
+  existing guidance.
+
+  A co-pilot should retrieve the related provisions (contract negotiation
+  guidance, information security standards) but should NOT flag a conflict.
+  The related provisions are contextually relevant for the drafter to be aware
+  of, but there is no tension. A false positive here would be a co-pilot
+  warning that the 36-hour timeframe conflicts with something, when in fact
+  no existing provision addresses this specific requirement.
+
+  This is a valuable test case because incident notification is adjacent to
+  existing third-party risk management topics, making it a plausible false-
+  positive trigger for retrieval-based systems that match on topic similarity
+  without understanding the specific scope of existing requirements.
+
+suggested_resolutions: []  # No resolution needed — no conflict
